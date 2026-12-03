@@ -6,11 +6,15 @@ This repository contains old demo code shown and used in
 Demos of [Emilua](https://gitlab.com/emilua/emilua) — a Lua execution engine
 with first-class async I/O, sandboxing and GUI scripting (Qt6/QML) support.
 
-- **`demo/`** — a Qt6/QML GUI embedding Emilua, with GPG decryption,
-network and OS plugins (`demo-plugins/`).
-- **`demo2/`** — a Qt6/QML GUI showing Emilua's `libc_service` / `easybox`
-process sandboxing (intercepts `access()` for a sandboxed helper that
-decodes images).
+- **`demo/`** — a Firefox-style threat model: a trusted GUI protects PGP keys
+and user data while sandboxed actor plugins cooperate through message passing.
+The network plugin keeps its ordinary `ip.tcp.dial()` call, but `libc_service`
+allows DNS resolution and connections only for `termbin.com` and its resolved
+address.
+- **`demo2/`** — classic media parsing as a compartmentalised application. The
+GUI passes a selected file to a sandbox created before Qt's decoder is loaded
+and receives the decoded image by message passing; mediated `access()` calls
+let the existing Qt code run without inheriting the GUI's authority.
 
 Both demos are built with Meson and resolve Emilua through `pkg-config`.
 
