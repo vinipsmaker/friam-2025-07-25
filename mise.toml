@@ -1,0 +1,9 @@
+[plugins]
+emilua = "https://gitlab.com/emilua/mise-emilua.git"
+emilua-qt6 = "https://gitlab.com/emilua/mise-emilua-qt6.git"
+emilua-easybox = "https://gitlab.com/emilua/mise-emilua-easybox.git"
+
+[tools]
+emilua = "0.12.2"
+emilua-qt6 = "1.2.3"
+emilua-easybox = "0.1.3"
