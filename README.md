@@ -128,19 +128,12 @@ mkdir -p ~/.config/demo
 cp -r demo-plugins/netin demo-plugins/plugin ~/.config/demo/
 ```
 
-Without this step `demo` aborts at startup with
-`Main fiber ... panicked: 'No such file or directory'` — that error comes
-from iterating `~/.config/demo/netin`, not from a build problem.
-
 Then run:
 
 ```bash
 ./build/demo     # from demo/
 ./build/demo2    # from demo2/; a Qt file dialog opens on startup
 ```
-
-Both are Qt6/Quick applications and need a graphical session (X11 or
-Wayland).
 
 ## Troubleshooting
 
