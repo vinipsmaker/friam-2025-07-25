@@ -135,6 +135,46 @@ Then run:
 ./build/demo2    # from demo2/; a Qt file dialog opens on startup
 ```
 
+## Encrypting a file for `demo`
+
+`demo` sets `GNUPGHOME` to `~/.config/demo/gpg`, not your usual GPG home.
+On its first run, it creates a passphrase-less key for
+`me <me@localhost>` with an encryption subkey. This key is only for the
+demo. Use the same GPG home when encrypting:
+
+```bash
+export GNUPGHOME="$HOME/.config/demo/gpg"
+```
+
+If `gpg --list-keys 'me@localhost'` finds no key (for example, before the
+first run), create the key and encryption subkey manually:
+
+```bash
+install -d -m 700 "$GNUPGHOME"
+gpg --batch --pinentry-mode loopback --passphrase '' \
+    --quick-generate-key 'me <me@localhost>' rsa4096 sign,cert 0
+fingerprint="$(
+    gpg --list-keys --with-colons 'me@localhost' |
+        awk -F: '$1 == "fpr" { print $10; exit }'
+)"
+gpg --batch --pinentry-mode loopback --passphrase '' \
+    --quick-add-key "$fingerprint" rsa4096 encrypt 0
+```
+
+Encrypt the plaintext file as ASCII armour, then upload it to
+[termbin.com](https://termbin.com):
+
+```bash
+gpg --batch --yes --armor --recipient 'me@localhost' --encrypt plaintext.txt
+nc termbin.com 9999 < plaintext.txt.asc
+```
+
+The upload command requires netcat (`netcat-openbsd` on Debian/Ubuntu) and
+prints a URL. In `~/.config/demo/netin/termbin.com/init.lua`, replace
+`/expl` in the `GET` request with the returned URL's path (for example,
+`/abcd`). Restart `demo` if necessary, click `termbin.com` to fetch the
+ciphertext, and then click `Decrypt`.
+
 ## Troubleshooting
 
 - **`meson setup` fails with `Dependency "emilua" not found`** — either the
