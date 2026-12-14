@@ -104,6 +104,21 @@ Each tool is downloaded and compiled, which takes a few minutes per tool.
 The resulting versions are selected only while you are inside this checkout;
 mise does not change your global tool configuration.
 
+### Use Emilua's epoll backend
+
+Keep Emilua's default `-Denable_io_uring=false` setting for these demos. The
+installation commands above already use this default. If you enabled io_uring
+in an existing build, disable it and rebuild Emilua and its plugins before
+running the demos.
+
+`libc_service` interposes libc calls; it does not mediate operations submitted
+directly to io_uring. In particular, `demo` relies on its `connect_inet` and
+`connect_inet6` handlers to authorize connections made by `ip.tcp.dial()`.
+With epoll, Asio reaches libc `connect()`, so these handlers run. With
+io_uring, Asio submits `IORING_OP_CONNECT` directly, bypassing the handlers
+and the demo's network-access policy. Enabling io_uring is therefore not a
+supported configuration for `demo`.
+
 ## Building the demos
 
 With mise activated:
