@@ -15,7 +15,7 @@ Window {
             id: textArea
 	    placeholderText: "Enter encrypted text"
 	    font.pointSize: 20
-            textFormat: Qt.AutoText
+            textFormat: Qt.PlainText
             wrapMode: TextArea.Wrap
             focus: true
             selectByMouse: true
