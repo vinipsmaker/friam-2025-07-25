@@ -30,7 +30,7 @@ These are **not** managed by mise and must be installed from your distro
 | gawk, re2c, gperf | code generators used by Emilua's build |
 | asciidoctor | builds Emilua's manpages (enabled by default) |
 | flex, bison | required by the kafel subproject built by `emilua-easybox` |
-| Boost >= 1.92 (modules: `nowide`, `context`) | required by Emilua 0.12.3; most distros ship older Boost, so you may need to install it from [boost.org](https://www.boost.org) |
+| Boost >= 1.92 (modules: `nowide`, `context`) | required by Emilua 0.12.5; most distros ship older Boost, so you may need to install it from [boost.org](https://www.boost.org) |
 | LuaJIT >= 2.1 | e.g. `libluajit-5.1-dev` |
 | fmt >= 8 | e.g. `libfmt-dev`; **required even though Emilua bundles a fmt fallback** — `emilua.pc` lists `fmt` in `Requires`, so plugin/demo builds need a system `fmt.pc` |
 | libcap + libpsx | e.g. `libcap-dev`; hard requirement on Linux |
@@ -58,7 +58,7 @@ sudo apt install build-essential g++-13 meson ninja-build pkg-config \
 ## Installing Emilua with mise
 
 Emilua and its Qt6/Easybox plugins are built from source by
-[mise](https://mise.jdx.dev/). Emilua 0.12.3 or newer is required. A
+[mise](https://mise.jdx.dev/). Emilua 0.12.5 or newer is required. A
 `mise.toml` in the repository root pins the plugins and versions for this
 checkout only, so nothing is enabled globally.
 
@@ -88,7 +88,7 @@ The base `emilua` tool must be installed **first** — the `emilua-qt6` and
 
 ```bash
 mise trust
-mise install emilua@0.12.3
+mise install emilua@0.12.5
 mise exec -- emilua --version
 ```
 
@@ -200,14 +200,14 @@ the *plugins themselves*, you skipped the explicit
 - **`Package 'fmt', required by 'emilua-uninstalled', not found`** — install
 your distro's fmt development package (e.g. `libfmt-dev`).
 - **`mise install emilua-qt6` complains that `emilua` must be installed
-first** — install the base tool first: `mise install emilua@0.12.3`.
+first** — install the base tool first: `mise install emilua@0.12.5`.
 - **`std::format` errors while building `emilua-easybox`** — your compiler
 is too old; use GCC 13+ (or Clang 16+).
 - **Errors about `MOVE_MOUNT_BENEATH` / `FSCONFIG_CMD_CREATE_EXCL` or
 `re2c`/`gperf`/`asciidoctor`/`flex`/`libcap` not found** — missing system
 prerequisites; see the table above.
-- **Boost too old** — Emilua 0.12.3 requires Boost >= 1.92. Install a newer
+- **Boost too old** — Emilua 0.12.5 requires Boost >= 1.92. Install a newer
 Boost (headers + `nowide`/`context`) before
-`mise install emilua@0.12.3`.
+`mise install emilua@0.12.5`.
 - **`demo` panics with `'No such file or directory'` at startup** — you
 didn't populate `~/.config/demo`; see "Running the demos".

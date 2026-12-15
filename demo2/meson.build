@@ -25,7 +25,8 @@ maingen = generator(
     find_program(emilua_dep.get_variable('emilua_genmain')),
     capture : true,
     output: '@BASENAME@.cpp',
-    arguments: ['@INPUT@/..'],
+    depfile: '@BASENAME@.d',
+    arguments: ['@INPUT@/..', '@OUTPUT@', '@DEPFILE@'],
 )
 
 generated_mods_cpp = custom_target(
