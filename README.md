@@ -83,21 +83,10 @@ is needed.
 
 ### 3. Install the tools
 
-The base `emilua` tool must be installed **first** — the `emilua-qt6` and
-`emilua-easybox` installers build against it and will abort if it is missing.
-
 ```bash
 mise trust
-mise install emilua@0.12.5
-mise exec -- emilua --version
-```
-
-Before installing the plugins, make Emilua's build tree visible to Meson:
-
-```bash
-export PKG_CONFIG_PATH="$(mise where emilua)/build/meson-uninstalled:$PKG_CONFIG_PATH"
-
 mise install
+mise exec -- emilua --version
 ```
 
 Each tool is downloaded and compiled, which takes a few minutes per tool.
@@ -192,11 +181,13 @@ ciphertext, and then click `Decrypt`.
 
 ## Troubleshooting
 
-- **`meson setup` fails with `Dependency "emilua" not found`** — either the
+- **`meson setup` fails with `Dependency "emilua" not found`** — the
 mise environment isn't active (run `eval "$(mise activate bash)"`, or
-invoke the build as `mise exec -- meson setup build`), or, when building
-the *plugins themselves*, you skipped the explicit
-`PKG_CONFIG_PATH` export from the install section.
+invoke the build as `mise exec -- meson setup build`). If this happens
+while `mise install` builds the *plugins themselves*, your plugin
+checkouts predate the installers locating Emilua on their own — update
+them (or, as a workaround, `export
+PKG_CONFIG_PATH="$(mise where emilua)/build/meson-uninstalled:$PKG_CONFIG_PATH"`).
 - **`Package 'fmt', required by 'emilua-uninstalled', not found`** — install
 your distro's fmt development package (e.g. `libfmt-dev`).
 - **`mise install emilua-qt6` complains that `emilua` must be installed
